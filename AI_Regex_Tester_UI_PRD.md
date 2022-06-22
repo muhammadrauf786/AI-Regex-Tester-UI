@@ -1,6 +1,6 @@
 # Product Requirements Document (PRD)
 
-**Project Title:** Day 091 - AI Regex Tester UI
+**Project Title:** AI Regex Tester UI
 **Category:** Vanilla JS & Node.js - AI Frontend/Backend Utilities
 **Target Audience:** Web Developers, Students.
 
@@ -20,8 +20,8 @@ Regex is notoriously difficult to write and test. The "AI Regex Tester UI" is a 
 
 ### 3.1 Required Directory Structure
 ```text
-Day_091_AI_Regex_Tester_UI/
-├── Day_091_AI_Regex_Tester_UI_PRD.md
+AI_Regex_Tester_UI/
+├── AI_Regex_Tester_UI_PRD.md
 ├── README.md
 ├── package.json
 ├── .gitignore

@@ -1,4 +1,4 @@
-# Day 091 - AI Regex Tester UI
+# AI Regex Tester UI
 
 A simple, powerful developer tool that leverages Artificial Intelligence to translate natural language into Javascript-compatible Regular Expressions, and provides live, real-time highlighting for testing.
 
