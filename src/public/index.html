@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Regex Tester</title>
+  <meta name="description" content="Generate and test Regular Expressions with Artificial Intelligence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glass-container">
+    <header>
+      <h1>AI Regex Tester</h1>
+      <p>Describe your regex in plain English, test it instantly.</p>
+    </header>
+
+    <main>
+      <section class="generator-section">
+        <label for="promptInput">What do you want to match?</label>
+        <div class="input-group">
+          <input type="text" id="promptInput" placeholder="e.g., Valid email addresses ending with .com" autocomplete="off">
+          <button id="generateBtn">
+            <span class="btn-text">Generate Regex</span>
+            <span class="loader hidden"></span>
+          </button>
+        </div>
+        <div class="error-msg hidden" id="errorMsg"></div>
+      </section>
+
+      <section class="result-section hidden" id="resultSection">
+        <div class="regex-display">
+          <span class="slash">/</span>
+          <code id="regexCode"></code>
+          <span class="slash">/g</span>
+        </div>
+        <div class="explanation-panel">
+          <h3>Explanation:</h3>
+          <p id="explanationText"></p>
+        </div>
+      </section>
+
+      <section class="tester-section">
+        <label for="testText">Test String</label>
+        <div class="editor-container">
+          <!-- The backdrop handles highlights -->
+          <div class="editor-backdrop">
+            <div class="highlights" id="highlights"></div>
+          </div>
+          <textarea id="testText" placeholder="Type text here to see live matching..." spellcheck="false"></textarea>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Powered by OpenAI &bull; Built for Day 091</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
