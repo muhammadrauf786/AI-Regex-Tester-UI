@@ -79,3 +79,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 MIT. See [LICENSE](LICENSE).
 
 Maintained by Muhammad Rauf.
+
+## Article
+
+Read the full introduction: [AI Regex Generator and Tester](https://muhammadrauf.com/ai-regex-generator-tester/)
