@@ -1,27 +1,81 @@
-# AI Regex Tester UI
+# AI Regex Tester UI: Natural Language to JavaScript Regex
 
-A simple, powerful developer tool that leverages Artificial Intelligence to translate natural language into Javascript-compatible Regular Expressions, and provides live, real-time highlighting for testing.
+A small developer tool that turns a plain English description into a JavaScript regular expression, explains the pattern, and highlights matches in sample text as you type.
+
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Node.js](https://img.shields.io/badge/node-%3E%3D18-green.svg)
+![Release](https://img.shields.io/badge/release-v0.1.0-orange.svg)
 
 ## Features
-- **Natural Language to Regex:** Just describe what you want to match in plain English.
-- **Live Highlighting:** Test string matches are highlighted instantly in the browser.
-- **Detailed Explanation:** The AI breaks down the generated Regex so you can learn how it works.
-- **Premium Aesthetics:** Dark mode, glassmorphism, and responsive design.
 
-## Setup
-1. Clone this repository.
-2. Run `npm install` to install dependencies.
-3. Create a `.env` file and add your `OPENAI_API_KEY`:
-   ```
-   OPENAI_API_KEY=your_sk_key_here
-   ```
-4. Run `npm start` to launch the server on port 3000.
-5. Open your browser to `http://localhost:3000`.
+- Natural language to regex through the OpenAI API, returning a pattern and a plain English explanation.
+- Live match highlighting in the browser using vanilla JavaScript, with no frontend framework.
+- Express backend with a single `POST /api/generate-regex` endpoint.
+- Clear API errors when the prompt is missing or the OpenAI key is not configured.
+- Dark, responsive interface served as static files from `src/public`.
+
+## Installation
+
+Requires Node.js 18 or newer and an OpenAI API key.
+
+```bash
+git clone https://github.com/muhammadrauf786/AI-Regex-Tester-UI.git
+cd AI-Regex-Tester-UI
+npm install
+```
+
+Create a `.env` file in the project root:
+
+```text
+OPENAI_API_KEY=your_key_here
+PORT=3000
+```
+
+## Usage
+
+```bash
+npm start
+```
+
+Open `http://localhost:3000`, describe the pattern you want, for example "match all valid email addresses", then paste sample text to see matches highlighted.
+
+API example:
+
+```bash
+curl -X POST http://localhost:3000/api/generate-regex \
+  -H "Content-Type: application/json" \
+  -d '{"prompt":"match a date in YYYY-MM-DD format"}'
+```
+
+The response is JSON with `regex` and `explanation` fields.
+
+## Configuration
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `OPENAI_API_KEY` | Yes, for generation | OpenAI API access. Never commit a real key. |
+| `PORT` | No | Server port, defaults to 3000. |
 
 ## Testing
-Run `npm test` to execute the Jest test suite.
 
----
+```bash
+npm test
+```
 
-### White-Hat Educational Disclaimer
-*This project is built for educational and productivity purposes as part of a 365-day AI project challenge. It is designed to assist developers in writing correct, secure Regular Expressions. The generated regex patterns should still be reviewed to prevent ReDoS (Regular Expression Denial of Service) vulnerabilities.*
+The Jest suite in `tests/test.js` checks the missing prompt error and static file serving. Note: `supertest` is used by the tests but is not listed in `package.json`, so install it as a dev dependency before running the suite on a fresh clone: `npm install --save-dev supertest`.
+
+## Limitations
+
+- Generated patterns must be reviewed before production use. A poorly formed pattern can cause catastrophic backtracking (ReDoS) and freeze a browser tab.
+- Generation depends on the OpenAI API and the model configured in `src/index.js`.
+- This is a learning and productivity tool, not a hosted service. There is no live demo deployment.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+Maintained by Muhammad Rauf.
