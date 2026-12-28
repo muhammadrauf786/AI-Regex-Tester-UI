@@ -6,6 +6,10 @@ A small developer tool that turns a plain English description into a JavaScript 
 ![Node.js](https://img.shields.io/badge/node-%3E%3D18-green.svg)
 ![Release](https://img.shields.io/badge/release-v0.1.0-orange.svg)
 
+![Screenshot](docs/screenshot.png)
+
+Screenshot of the real interface in `src/public/index.html`, rendered locally.
+
 ## Features
 
 - Natural language to regex through the OpenAI API, returning a pattern and a plain English explanation.
@@ -62,7 +66,7 @@ The response is JSON with `regex` and `explanation` fields.
 npm test
 ```
 
-The Jest suite in `tests/test.js` checks the missing prompt error and static file serving. Note: `supertest` is used by the tests but is not listed in `package.json`, so install it as a dev dependency before running the suite on a fresh clone: `npm install --save-dev supertest`.
+The Jest suite in `tests/test.js` checks the missing prompt error and static file serving. `supertest` is listed as a dev dependency, so `npm ci && npm test` works on a fresh clone. Checked 28 December 2026, 2 passed.
 
 ## Limitations
 
