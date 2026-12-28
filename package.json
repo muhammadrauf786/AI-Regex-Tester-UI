@@ -16,6 +16,7 @@
     "openai": "^6.49.0"
   },
   "devDependencies": {
-    "jest": "^30.4.2"
+    "jest": "^30.4.2",
+    "supertest": "^7.3.2"
   }
 }
