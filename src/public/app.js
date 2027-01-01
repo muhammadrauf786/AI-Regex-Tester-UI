@@ -64,16 +64,44 @@ document.addEventListener('DOMContentLoaded', () => {
     highlights.scrollLeft = testText.scrollLeft;
   });
 
+  // Test text is untrusted: escape it before it reaches innerHTML so
+  // markup typed into the tester is shown as text, never run as HTML.
+  function escapeHtml(value) {
+    return value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function applyHighlights() {
     const text = testText.value;
     if (!currentRegex || !text) {
-      highlights.innerHTML = text.replace(/\n/g, '<br>');
+      highlights.innerHTML = escapeHtml(text).replace(/\n/g, '<br>');
       return;
     }
 
-    let highlightedText = text.replace(currentRegex, (match) => {
-      return `<mark>${match}</mark>`;
-    });
+    // Build the backdrop from raw-text segments, escaping every segment
+    // and every match, so only the <mark> tags we add are real markup.
+    currentRegex.lastIndex = 0;
+    let highlightedText = '';
+    let lastIndex = 0;
+    let match;
+    while ((match = currentRegex.exec(text)) !== null) {
+      highlightedText += escapeHtml(text.slice(lastIndex, match.index));
+      highlightedText += `<mark>${escapeHtml(match[0])}</mark>`;
+      lastIndex = match.index + match[0].length;
+      if (match[0].length === 0) {
+        // Zero-width match: step over one character to avoid looping.
+        if (lastIndex < text.length) {
+          highlightedText += escapeHtml(text[lastIndex]);
+          lastIndex += 1;
+        }
+        currentRegex.lastIndex = lastIndex;
+      }
+    }
+    highlightedText += escapeHtml(text.slice(lastIndex));
 
     // Handle newlines correctly for the backdrop
     highlightedText = highlightedText.replace(/\n/g, '<br>');

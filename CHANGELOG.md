@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Fixed
+
+- Test text is now HTML-escaped before it reaches the highlight backdrop, so markup typed into the tester (for example an `img` tag with an `onerror` attribute) is shown as plain text instead of being injected into the page. Matches are still highlighted, and zero-width patterns no longer risk a stuck highlight loop.
+
 ## [0.1.0] - 2026-12-27
 
 Initial public release, published on 2026-12-27.

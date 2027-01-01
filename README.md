@@ -13,7 +13,7 @@ Screenshot of the real interface in `src/public/index.html`, rendered locally.
 ## Features
 
 - Natural language to regex through the OpenAI API, returning a pattern and a plain English explanation.
-- Live match highlighting in the browser using vanilla JavaScript, with no frontend framework.
+- Live match highlighting in the browser using vanilla JavaScript, with no frontend framework. Test text is HTML-escaped before highlighting, so markup pasted into the tester cannot inject elements into the page.
 - Express backend with a single `POST /api/generate-regex` endpoint.
 - Clear API errors when the prompt is missing or the OpenAI key is not configured.
 - Dark, responsive interface served as static files from `src/public`.
